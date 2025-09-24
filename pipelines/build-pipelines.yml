@@ -1,0 +1,228 @@
+name: $(Year:yy)$(Date:MMdd)$(Rev:rrrr)
+
+trigger:
+   branches:
+      include:
+        - rel/*
+        - REL/*
+
+variables:
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+  projectName: Micro.Rest.Api.PersonalMessage
+  branchBuildCounter: $[counter(variables['packageMajorMinorVersion'], 0)]
+  packageMajorVersion: "1"
+  packageMasterAndOtherBranchMinorVersion: "0"
+  packageMajorMinorVersion: '$(packageMajorVersion).$(packageMasterAndOtherBranchMinorVersion)'
+  packageCoreVersion: ""
+  releaseBranchPrefix: "release/rel-"
+  publishPackageToFeeds: "Octopus"
+  publishClientToFeeds: "Internal"
+  isReleaseBranch: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/rel/rel-')]
+  enableExportArtifact: false
+  restClient: Micro.Rest.Client.PersonalMessage.F1
+
+jobs:  
+- job: Build
+  pool:
+    vmImage: 'windows-2019'
+  steps:
+  - task: NuGetToolInstaller@1
+    
+  - task: PowerShell@2
+    displayName: 'Generate Package Version'
+    inputs:
+      targetType: 'inline'
+      script: |
+        $refsHeadsBranchPrefix = "refs/heads/"
+        $sourceBranchHead = "$(Build.SourceBranch)".substring($refsHeadsBranchPrefix.length)
+        $packageCoreVersion = ""
+        if ($sourceBranchHead.ToLower().StartsWith("$(releaseBranchPrefix)".ToLower()) -eq $True)
+        {
+          $releaseBranchVersion = $sourceBranchHead.substring("$(releaseBranchPrefix)".length)
+          $packageCoreVersion = "$(packageMajorVersion).$(packageMasterAndOtherBranchMinorVersion).$(branchBuildCounter)"
+          Write-Host "##vso[task.setvariable variable=packageCoreVersion;]$packageCoreVersion"
+        }
+        else
+        {
+          $packageCoreVersion = "$(packageMajorVersion).$(packageMasterAndOtherBranchMinorVersion).$(branchBuildCounter)"
+          Write-Host "##vso[task.setvariable variable=packageCoreVersion;]$packageCoreVersion"
+        }
+        $sanitizedSourceBranchName = ($sourceBranchHead -replace '([\\\/\-_])','.')
+        $updatebuildnumber = "$packageCoreVersion-$sanitizedSourceBranchName"
+        Write-Host "##vso[build.updatebuildnumber]$updatebuildnumber"
+
+  - task: PowerShell@2
+    displayName: 'Build Package Info'
+    inputs:
+      targetType: 'inline'
+      script: |
+        Write-Host "Build.SourceBranch "$(Build.SourceBranch)
+        Write-Host "Build.SourceBranchName "$(Build.SourceBranchName)
+        Write-Host "branchBuildCounter "$(branchBuildCounter)
+        Write-Host "packageMajorVersion "$(packageMajorVersion)
+        Write-Host "packageCoreVersion "$(packageCoreVersion)
+        Write-Host "Build.BuildNumber "$(Build.BuildNumber)
+        Write-Host "releaseBranchPrefix "$(releaseBranchPrefix)
+        Write-Host "isReleaseBranch "$(isReleaseBranch)
+        Write-Host "enableExportArtifact "$(enableExportArtifact)
+
+  - task: PowerShell@2
+    displayName: 'AssemblyInfo Versioning'
+    inputs:
+      targetType: 'inline'
+      script: |
+        $assemblyVersionPattern = '^\[assembly: AssemblyVersion\("(\d*)\.(\d*)(.*)"\)\]'
+        $assemblyFileVersionPattern = '^\[assembly: AssemblyFileVersion\("(\d*)\.(\d*)(.*)"\)\]'
+        $AssemblyTitlePattern = '^\[assembly: AssemblyTitle\("([\d\w-\.]+)"\)\]'
+        $files = Get-ChildItem -Path 'src/' -Filter AssemblyInfo.cs -Recurse
+        foreach ($file in $files) {
+          Write-Host "File: " $file.FullName
+          $fileContent = (Get-Content $file.FullName)
+          $fileContent = $fileContent -replace $assemblyVersionPattern,'[assembly: AssemblyVersion("$(packageCoreVersion)")]'
+          $fileContent = $fileContent -replace $assemblyFileVersionPattern,'[assembly: AssemblyFileVersion("$(packageCoreVersion)")]'
+          $fileContent = $fileContent -replace $AssemblyTitlePattern,'[assembly: AssemblyTitle("$(Build.BuildNumber)")]'
+          $fileContent | Set-Content $file.FullName -Force -Encoding UTF8
+        }
+
+  - task: NuGetCommand@2
+    displayName: 'Nuget restore'
+    inputs:
+      command: 'restore'
+      restoreSolution: '**/*.sln'
+      feedsToUse: config
+      nugetConfigPath: 'pipelines/nuget.config'
+
+  - task: MSBuild@1
+    displayName: 'Build'
+    inputs:
+      solution: '$(solution)'
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
+      msbuildVersion: '15.0'
+      msbuildArguments: '/p:PackageVersion=$(packageCoreVersion).0 /p:AssemblyFileVersion=$(packageCoreVersion).0 /p:DeployOnBuild=true /p:PublishProfile="$(system.defaultWorkingDirectory)/pipelines/PublishToOutput.pubxml"'
+      clean: true
+      
+  - task: PowerShell@2
+    displayName: 'Copy Package Nuspec'
+    inputs:
+      targetType: 'inline'
+      script: |
+        if ( !(Test-Path -Path 'pipelines-output' -PathType Container) ) {
+          New-Item -ItemType "directory" -Path "pipelines-output"
+          Get-ChildItem -Path "src/" | Copy-Item -Destination "pipelines-output" -Recurse
+        }
+        Copy-Item "pipelines/Package.nuspec" -Destination "pipelines-output/Package.nuspec"
+        
+  - task: NuGetCommand@2
+    displayName: 'Nuget pack for Non-ReleaseBranch'
+    condition: and(succeeded(),eq(variables.isReleaseBranch, false))
+    inputs:
+      command: 'pack'
+      packagesToPack: 'pipelines-output/Package.nuspec'
+      versioningScheme: 'byEnvVar'
+      versionEnvVar: 'BUILD_BUILDNUMBER'
+      packDestination: '$(Build.ArtifactStagingDirectory)'
+      
+  - task: NuGetCommand@2
+    displayName: 'Nuget pack for ReleaseBranch'
+    condition: and(succeeded(), eq(variables.isReleaseBranch, true))
+    inputs:
+      command: 'pack'
+      packagesToPack: 'pipelines-output/Package.nuspec'
+      versioningScheme: 'byEnvVar'
+      versionEnvVar: 'packageCoreVersion'
+      packDestination: '$(Build.ArtifactStagingDirectory)'
+    
+  - task: NuGetCommand@2
+    displayName: 'Nuget push'
+    inputs:
+      command: 'push'
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
+      nuGetFeedType: 'internal'
+      publishVstsFeed: '$(publishPackageToFeeds)'
+      
+  
+  - task: ArchiveFiles@2
+    condition: and(succeededOrFailed(),eq(variables.enableExportArtifact, true))
+    inputs:
+      rootFolderOrFile: '$(system.defaultWorkingDirectory)'
+      includeRootFolder: false
+
+  - task: PublishBuildArtifacts@1
+    condition: and(succeededOrFailed(),eq(variables.enableExportArtifact, true))
+
+  - task: CmdLine@2
+    inputs:
+      script: |
+        echo { "packageName":"$(restClient)" } > restClientPackageName.json
+        "java" -DapiTests=false -DapiDocs=false -DmodelTests=false -DmodelDocs=false -jar tools/swagger-codegen-2.2.2/modules/swagger-codegen-cli/target/swagger-codegen-cli.jar generate -i src/$(projectName)/swagger.json -l csharp -o gen -c restClientPackageName.json --additional-properties packageCompany=$(projectOwner),packageTitle=$(projectName),packageDescription="Swagger Library for $(projectName)"
+
+  - task: PowerShell@2
+    displayName: 'AssemblyInfo Versioning'
+    inputs:
+      targetType: 'inline'
+      script: |
+        $assemblyVersionPattern = '^\[assembly: AssemblyVersion\("(\d*)\.(\d*)(.*)"\)\]'
+        $assemblyFileVersionPattern = '^\[assembly: AssemblyFileVersion\("(\d*)\.(\d*)(.*)"\)\]'
+        $AssemblyTitlePattern = '^\[assembly: AssemblyTitle\("([\d\w-\.]+)"\)\]'
+        $files = Get-ChildItem -Path 'gen/src/' -Filter AssemblyInfo.cs -Recurse
+        foreach ($file in $files) {
+          Write-Host "File: " $file.FullName
+          $fileContent = (Get-Content $file.FullName)
+          $fileContent = $fileContent -replace $assemblyVersionPattern,'[assembly: AssemblyVersion("$(packageCoreVersion)")]'
+          $fileContent = $fileContent -replace $assemblyFileVersionPattern,'[assembly: AssemblyFileVersion("$(packageCoreVersion)")]'
+          $fileContent = $fileContent -replace $AssemblyTitlePattern,'[assembly: AssemblyTitle("$(Build.BuildNumber)")]'
+          $fileContent | Set-Content $file.FullName -Force -Encoding UTF8
+        }
+
+  - task: NuGetCommand@2
+    displayName: 'Nuget restore'
+    inputs:
+      command: 'restore'
+      restoreSolution: 'gen\$(restClient).sln'
+      feedsToUse: config
+      nugetConfigPath: 'pipelines/nuget.config'
+
+  - task: MSBuild@1
+    displayName: 'Build'
+    inputs:
+      solution: 'gen\$(restClient).sln'
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
+      msbuildVersion: '15.0'
+      msbuildArguments: '/p:PackageVersion=$(packageCoreVersion).0 /p:AssemblyFileVersion=$(packageCoreVersion).0 /p:DeployOnBuild=true /p:PublishProfile="$(system.defaultWorkingDirectory)/pipelines/PublishToOutput.pubxml"'
+      clean: true
+
+  - task: CmdLine@2
+    inputs:
+      script: 'del gen\src\$(restClient)\*.nuspec'
+
+  - task: NuGetCommand@2
+    displayName: 'Nuget pack for Non-ReleaseBranch'
+    condition: and(succeeded(),eq(variables.isReleaseBranch, false))
+    inputs:
+      command: 'pack'
+      packagesToPack: 'gen\src\$(restClient)\$(restClient).csproj'
+      versioningScheme: 'byEnvVar'
+      versionEnvVar: 'BUILD_BUILDNUMBER'
+      packDestination: '$(Build.ArtifactStagingDirectory)'
+      
+  - task: NuGetCommand@2
+    displayName: 'Nuget pack for ReleaseBranch'
+    condition: and(succeeded(), eq(variables.isReleaseBranch, true))
+    inputs:
+      command: 'pack'
+      packagesToPack: 'gen\src\$(restClient)\$(restClient).csproj'
+      versioningScheme: 'byEnvVar'
+      versionEnvVar: 'packageCoreVersion'
+      packDestination: '$(Build.ArtifactStagingDirectory)'
+    
+  - task: NuGetCommand@2
+    displayName: 'Nuget push'
+    inputs:
+      command: 'push'
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/**/$(restClient)*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
+      nuGetFeedType: 'internal'
+      publishVstsFeed: '$(publishClientToFeeds)'

@@ -1,0 +1,637 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion />
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{7A9FED2F-8CEC-480D-AC49-B2AE968EEC93}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Micro.Rest.Api.PersonalMessage</RootNamespace>
+    <AssemblyName>Micro.Rest.Api.PersonalMessage</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44365</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <ApplicationInsightsResourceId>/subscriptions/75fe4a99-42ec-43d5-90a6-a6342aa385cc/resourcegroups/APIV3/providers/microsoft.insights/components/apiv3staging</ApplicationInsightsResourceId>
+    <WebProject_DirectoryAccessLevelKey>1</WebProject_DirectoryAccessLevelKey>
+    <TargetOfficeVersion>15.0</TargetOfficeVersion>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress>false</Use64BitIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Micro.Rest.Api.PersonalMessage.xml</DocumentationFile>
+    <noWarn>1591</noWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Micro.Rest.Api.PersonalMessage.xml</DocumentationFile>
+    <IncludeIisSettings>true</IncludeIisSettings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=885c28607f98e604, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\AWSSDK.Core.3.3.103.54\lib\net45\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SimpleNotificationService, Version=3.3.0.0, Culture=neutral, PublicKeyToken=885c28607f98e604, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\AWSSDK.SimpleNotificationService.3.3.101.78\lib\net45\AWSSDK.SimpleNotificationService.dll</HintPath>
+    </Reference>
+    <Reference Include="CheckValidContact">
+      <HintPath>..\..\lib\CheckValidContact.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Helpers, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Common.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=1.50.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Dapper.1.50.2\lib\net451\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="EasyNetQ, Version=0.63.3.452, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EasyNetQ.0.63.3.452\lib\net45\EasyNetQ.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.AspNetCore, Version=1.7.9.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Hangfire.AspNetCore.1.7.9\lib\net451\Hangfire.AspNetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.Core, Version=1.7.9.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Hangfire.Core.1.7.9\lib\net45\Hangfire.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.SqlServer, Version=1.7.9.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Hangfire.SqlServer.1.7.9\lib\net45\Hangfire.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.Unity, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Hangfire.Unity.3.0.0\lib\net45\Hangfire.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\lib\GGRest\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Micro.Rest.Client.MemberProfile, Version=1.10.0.1951, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Micro.Rest.Client.MemberProfile.1.10.0.1951\lib\net452\Micro.Rest.Client.MemberProfile.dll</HintPath>
+    </Reference>
+    <Reference Include="Micro.Service.Core, Version=1.0.3.64420, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Micro.Service.Core.1.0.3.64420\lib\net452\Micro.Service.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Micro.Service.Message, Version=3.2.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Micro.Service.Message.Core.3.2.2\lib\net452\Micro.Service.Message.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.SignalR.Core.2.2.1\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Antiforgery, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.Antiforgery.1.0.0\lib\net451\Microsoft.AspNetCore.Antiforgery.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cryptography.Internal, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.Cryptography.Internal.1.0.0\lib\net451\Microsoft.AspNetCore.Cryptography.Internal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.DataProtection.1.0.0\lib\net451\Microsoft.AspNetCore.DataProtection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.DataProtection.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.DataProtection.Abstractions.1.0.0\lib\net451\Microsoft.AspNetCore.DataProtection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.Hosting.Abstractions.1.0.0\lib\net451\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.Hosting.Server.Abstractions.1.0.0\lib\net451\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.Http.Abstractions.1.0.0\lib\net451\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.Http.Features.1.0.0\lib\net451\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.WebUtilities, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNetCore.WebUtilities.1.0.0\lib\net451\Microsoft.AspNetCore.WebUtilities.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.KeyVault.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Azure.KeyVault.Core.1.0.0\lib\net40\Microsoft.Azure.KeyVault.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.Storage.Blob, Version=11.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Azure.Storage.Blob.11.2.2\lib\net452\Microsoft.Azure.Storage.Blob.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.Storage.Common, Version=11.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Azure.Storage.Common.11.2.2\lib\net452\Microsoft.Azure.Storage.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.Abstractions.1.0.0\lib\netstandard1.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.1.0.0\lib\netstandard1.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Abstractions.1.0.0\lib\netstandard1.0\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Logging.Abstractions.1.0.0\lib\netstandard1.1\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.ObjectPool, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.ObjectPool.1.0.0\lib\net451\Microsoft.Extensions.ObjectPool.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Options.1.0.0\lib\netstandard1.0\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=1.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Primitives.1.0.0\lib\netstandard1.0\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Owin.3.0.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Owin.Host.SystemWeb.3.0.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.Mvc.4.0.1\lib\net45\Microsoft.Practices.Unity.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.RegistrationByConvention, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.RegistrationByConvention.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Nettium.DataAccess">
+      <HintPath>..\..\lib\GGRest\Nettium.DataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Nettium.Domain">
+      <HintPath>..\..\lib\GGRest\Nettium.Domain.dll</HintPath>
+    </Reference>
+    <Reference Include="Nettium.Messaging.ServiceBroker">
+      <HintPath>..\..\lib\GGRest\Nettium.Messaging.ServiceBroker.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NLog.4.4.12\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="RabbitMQ.Client, Version=3.6.0.0, Culture=neutral, PublicKeyToken=89e7d7c5feba84ce, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\RabbitMQ.Client.3.6.0\lib\net45\RabbitMQ.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=105.2.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\RestSharp.105.2.3\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp.Newtonsoft.Json, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\RestSharp.Newtonsoft.Json.1.0.0\lib\net45\RestSharp.Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis.StrongName, Version=1.1.608.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\StackExchange.Redis.StrongName.1.1.608\lib\net45\StackExchange.Redis.StrongName.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Swashbuckle.Core.5.3.2\lib\net40\Swashbuckle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Buffers.4.0.0\lib\netstandard1.1\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Activation" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Encodings.Web.4.0.0\lib\netstandard1.0\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\WebActivatorEx.2.1.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="bin\" />
+    <Folder Include="Controllers\Content\" />
+    <Folder Include="Helpers\Interface\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="default.html" />
+    <Content Include="Global.asax" />
+    <Content Include="index.html" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Code\ConnectionManager.cs" />
+    <Compile Include="App_Start\HangFireStartup.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="App_Start\TraceIdMiddleware.cs" />
+    <Compile Include="App_Start\UnityConfig.cs" />
+    <Compile Include="App_Start\UnityMvcActivator.cs" />
+    <Compile Include="App_Start\UnityReslover.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Constant\Language.cs" />
+    <Compile Include="Constant\MessageType.cs" />
+    <Compile Include="Constant\MemberStatisticsKey.cs" />
+    <Compile Include="Constant\Brand.cs" />
+    <Compile Include="Controllers\BaseApiController.cs" />
+    <Compile Include="Controllers\PersonalMessageContentController.cs" />
+    <Compile Include="Controllers\PersonalMessageHydraController.cs" />
+    <Compile Include="Controllers\PersonalMessageHydraExternalController.cs" />
+    <Compile Include="Controllers\PersonalMessageInboxController.cs" />
+    <Compile Include="Controllers\PersonalMessageController.cs" />
+    <Compile Include="CustomExtensions\CompressionHelper.cs" />
+    <Compile Include="CustomExtensions\HttpContextCustomExtensions.cs" />
+    <Compile Include="CustomExtensions\ObjectToDictionary.cs" />
+    <Compile Include="Constant\HydraTransactionType.cs" />
+    <Compile Include="Exceptions\ErrorCodes.cs" />
+    <Compile Include="ExternalAPI\MemberProfileF1\MemberProfileAPI.cs" />
+    <Compile Include="ExternalAPI\MemberProfileF1\Methods\GetListOfMemberDetails.cs" />
+    <Compile Include="ExternalAPI\MemberProfileF1\Methods\GetMemberTotalCountBasedOnLanguage.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="HangFire\PushServiceSettings.cs" />
+    <Compile Include="Helpers\AuthenticationHelper.cs" />
+    <Compile Include="Helpers\AzureHelper.cs" />
+    <Compile Include="Helpers\CustomVariableHelper.cs" />
+    <Compile Include="Helpers\ExceptionsHelper.cs" />
+    <Compile Include="Helpers\HangFireHelper.cs" />
+    <Compile Include="Helpers\PushNotification.cs" />
+    <Compile Include="Helpers\StringHelper.cs" />
+    <Compile Include="Interfaces\Hydra\IPersonalMessageFilterHydra.cs" />
+    <Compile Include="Interfaces\Hydra\IPersonalMessageLangHydra.cs" />
+    <Compile Include="Interfaces\ICustomVariableHelper.cs" />
+    <Compile Include="Interfaces\IMemberProfileAPI.cs" />
+    <Compile Include="Interfaces\IPersonalMessageHydraExternalService.cs" />
+    <Compile Include="Interfaces\iPersonalMessageLang.cs" />
+    <Compile Include="Interfaces\iPersonalMessageFilter.cs" />
+    <Compile Include="Interfaces\iPushNotification.cs" />
+    <Compile Include="Interfaces\IRedisRepository.cs" />
+    <Compile Include="M800ErrorDescription.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>M800ErrorDescription.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Base.cs" />
+    <Compile Include="Models\Bonus\BonusDetails.cs" />
+    <Compile Include="Models\Bonus\Label.cs" />
+    <Compile Include="Models\Bonus\Labels.cs" />
+    <Compile Include="Models\Enums.cs" />
+    <Compile Include="Models\LanguageInfo.cs" />
+    <Compile Include="Models\MemberNotification\MemberNotification.cs" />
+    <Compile Include="Models\Member\MemberDetails.cs" />
+    <Compile Include="Models\Member\MemberLanguageCountRequest.cs" />
+    <Compile Include="Models\PersonalMessageDropDownVM.cs" />
+    <Compile Include="Models\PersonalMessageTemplateResponse.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\CustomVariableParameterModel.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\MemberContent.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\MessageItem.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\MessageRecipient.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\MessageTemplate.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\PersonalMessageMemberTextContent.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\PersonalMessageReplaceCustomVariableRequest.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\PersonalMessageReplaceCustomVariableResponse.cs" />
+    <Compile Include="Models\PersonalMessage\HangFire\PushNotificationMessageModel.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\ActionPersonalMessage.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\TotalUnreadCountClassificationPersonalMessage.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\UnreadItems.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessagesDetail.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\MemberStatisticsRequest.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\MemberStatisticsResponse.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessagesListItem.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessageUpdateResponse.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\PersonalMessageUpdateItem.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessageUpdateRequest.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessagesIndividualDetailRequest.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessagesIndividualDetailResponse.cs" />
+    <Compile Include="Models\PersonalMessage\Lookup\PersonalMessageTypeOptionResponse.cs" />
+    <Compile Include="Models\PersonalMessage\Lookup\PersonalMessageTypeOption.cs" />
+    <Compile Include="Models\PersonalMessage\Lookup\PersonalMessageDeliveryState.cs" />
+    <Compile Include="Models\PersonalMessage\MemberCodeTable.cs" />
+    <Compile Include="Models\PersonalMessage\MessageCountDetails.cs" />
+    <Compile Include="Models\PersonalMessage\MessageVariable.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessagesRequest.cs" />
+    <Compile Include="Models\PersonalMessage\InboxMessageList\InboxMessagesResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\CustomVariableInput.cs" />
+    <Compile Include="Models\PersonalMessage\CustomVariable\PersonalMessageMemberContent.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\GetSendPersonalMessageStatusRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\GetSendPersonalMessageStatusResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\MessageContent.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\PersonalMessageReq.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\PersonalMessageStatus.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\PMHydraExternalMessageContentLang.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendPersonalMessageCreationRequestDataBuilder.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendAcknowledgementRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendAcknowledgementResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendPersonalMessage.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendPersonalMessageCreationRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendPersonalMessageCreationResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendPersonalMessagesDBResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\HydraExternal\SendPersonalMessagesRes.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\HydraRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\DeleteHydraResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PersonalMessageItemHydra.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PersonalMessagePredefinedMembers.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraHistoryRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraHistoryResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraListRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraListResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraMessageContentLang.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraUpdateRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraCreationRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraUpdateResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraCreationResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PMHydraRetrievalResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\PredefinedMemberList.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\Hydra\TotalMemberCount.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\PersonalMessagePreDefinedMemberSingle.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\PersonalMessageCreationResponse.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageFilter.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageClass.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageCreation\PersonalMessageCreationRequest.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageTemplateLang.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageTemplate.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageRequest.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageTemplateRequest.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageLang.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageItem.cs" />
+    <Compile Include="Models\PersonalMessage\Lookup\PersonalMessageDocumentType.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PersonalMessageSignalrResponse.cs" />
+    <Compile Include="Models\PersonalMessage\PushService\PushNotificationRequest.cs" />
+    <Compile Include="Models\PersonalMessage\PushService\PushNotificationResponse.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\Hydra\HydraMessageUpdateContentLang.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\Hydra\HydraMessageContentLang.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\Hydra\HydraMessageUpdateItem.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\Hydra\HydraMessageListItem.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\Hydra\HydraMessageItem.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransactionCount.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransactionDetailsResponse.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PMPredefinedMembersListById.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageLangSingle.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageRecord.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageSingle.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageRecordRequest.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransaction.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\IndividualRecipientMessage.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageRecordResponse.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransactionRequest.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransactionResponse.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransactionClass.cs" />
+    <Compile Include="Models\PersonalMessage\Transaction\PersonalMessageTransactionItem.cs" />
+    <Compile Include="Models\PersonalMessage\List\PersonalMessageTemplateResponse.cs" />
+    <Compile Include="Models\Promotions\PromotionContent.cs" />
+    <Compile Include="Models\Promotions\PromotionDescription.cs" />
+    <Compile Include="Models\Promotions\PromotionDetails.cs" />
+    <Compile Include="Models\Promotions\PromotionItem.cs" />
+    <Compile Include="Models\Response.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Repositories\HangFireRepository.cs" />
+    <Compile Include="Repositories\MemberStatisticsRepository.cs" />
+    <Compile Include="Repositories\PersonalMessageHydraExternalRepository.cs" />
+    <Compile Include="Repositories\PersonalMessageHydraRepository.cs" />
+    <Compile Include="Repositories\PersonalMessageRepository.cs" />
+    <Compile Include="Repositories\RedisRepository.cs" />
+    <Compile Include="RouteSMSErrorDescription.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RouteSMSErrorDescription.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\IPersonalMessageService.cs" />
+    <Compile Include="Services\PersonalMessageHydraExternalService.cs" />
+    <Compile Include="Services\PersonalMessageHydraService.cs" />
+    <Compile Include="Services\PersonalMessageService.cs" />
+    <Compile Include="Services\Request\MobileNativePushNotificationRequest.cs" />
+    <Compile Include="Services\Response\MobileNativePushNotificationService.cs" />
+    <Compile Include="Services\Response\ServiceResponseBase.cs" />
+    <Compile Include="UI\Exceptions\IServiceException.cs" />
+    <Compile Include="UI\Exceptions\ServiceException.cs" />
+    <Compile Include="UI\Services\Consumer\IServiceClient.cs" />
+    <Compile Include="UI\Services\Consumer\MobileNativePushNotificationService.cs" />
+    <Compile Include="UI\Services\Consumer\ServiceClient.cs" />
+    <Compile Include="UI\Services\Parser\JsonNetSerializer.cs" />
+    <Compile Include="UI\Models\Request\ServiceRequestBase.cs" />
+    <Compile Include="Utilities\Encryption.cs" />
+    <Compile Include="Utilities\Helper.cs" />
+    <Compile Include="Utilities\HttpClient.cs" />
+    <Compile Include="Utilities\JsonRestClientWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="NLog.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.Prod.Betway.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.Prod.FUN88.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.Prod.General.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.Prod.RB88.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.Prod.TLC.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.SL.Betway.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.SL.FUN88.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.SL.General.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.SL.RB88.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.SL.TLC.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.STG.Betway.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.STG.FUN88.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.STG.General.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.STG.RB88.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.STG.TLC.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.#{Environment}.#{BrandRepresentedHF}.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.AzureSoftlaunch.Betway.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.AzureSoftlaunch.FUN88.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.AzureSoftlaunch.General.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\AppSettings.AzureSoftlaunch.TLC.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="NLog.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\PublishProfiles\RestApiPub.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="providers.config" />
+    <Content Include="SqlMap.config" />
+    <Content Include="swagger.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="M800ErrorDescription.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>M800ErrorDescription.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RouteSMSErrorDescription.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RouteSMSErrorDescription.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\..\packages\AWSSDK.SimpleNotificationService.3.3.101.78\analyzers\dotnet\cs\AWSSDK.SimpleNotificationService.CodeAnalysis.dll" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>3931</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44337/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

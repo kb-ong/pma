@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package>
+	<metadata>
+		<id>Micro.Rest.PersonalMessage.F1</id>
+		<version>1.0.0</version>
+		<title>Micro.Rest.PersonalMessage.F1</title>
+		<authors>SWAT</authors>
+		<owners>BO</owners>
+		<requireLicenseAcceptance>false</requireLicenseAcceptance>
+		<description>Micro.Rest.PersonalMessage.F1</description>
+		<copyright>Copyright 2021</copyright>
+	</metadata>
+	<files>
+      <file src="**\*.*" target=""/>
+	</files>
+</package>

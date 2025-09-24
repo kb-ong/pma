@@ -1,0 +1,3885 @@
+﻿{
+  "swagger": "2.0",
+  "info": {
+    "version": "v1",
+    "title": "Micro.Rest Api Personal Message"
+  },
+  "host": "rspersonalmsg.staging.luckystar188.biz",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/PersonalMessage/PersonalMessageTemplateListing": {
+      "get": {
+        "tags": [
+          "PersonalMessage"
+        ],
+        "summary": "Returns list of Personal Message Template",
+        "operationId": "PersonalMessageTemplateListing",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request.templateID",
+            "in": "query",
+            "description": "Gets or sets the Template ID of the {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.templateTypeID",
+            "in": "query",
+            "description": "Gets or sets the Template Type ID of the {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.templateTypeOptionID",
+            "in": "query",
+            "description": "Gets or sets the Template Type Option ID of the {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.updatedDateFrom",
+            "in": "query",
+            "description": "Gets or sets the Updated Date Range From of  {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "_request.updatedDateTo",
+            "in": "query",
+            "description": "Gets or sets the Updated Date of  {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "_request.pageSize",
+            "in": "query",
+            "description": "Gets or sets number of records per page. Default to All if no value is passed.  {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.pageIndex",
+            "in": "query",
+            "description": "Gets or sets the current active page. Default to All if no value is passed.   {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.headline",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageTemplateResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessage/PersonalMessageListing": {
+      "post": {
+        "tags": [
+          "PersonalMessage"
+        ],
+        "summary": "Returns list of Personal Message",
+        "operationId": "PersonalMessageListing",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessage/PersonalMessageUsingTemplate": {
+      "post": {
+        "tags": [
+          "PersonalMessage"
+        ],
+        "summary": "Inserts new record of Personal Message using given Template ID",
+        "operationId": "PersonalMessageUsingTemplate",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageCreationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageCreationResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessage/PersonalMessageTransaction": {
+      "post": {
+        "tags": [
+          "PersonalMessage"
+        ],
+        "summary": "Retrieves Personal Message Content/Delivery State",
+        "operationId": "PersonalMessageTransaction",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageTransactionRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageTransactionResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageContent/PersonalMessageRecordListing": {
+      "get": {
+        "tags": [
+          "PersonalMessageContent"
+        ],
+        "summary": "Retrieves Personal Message By Message ID -- made available for HangFire",
+        "operationId": "PersonalMessageRecordListing",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request.messageID",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageRecordResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageContent/PersonalMessageReplaceCustomVariables": {
+      "post": {
+        "tags": [
+          "PersonalMessageContent"
+        ],
+        "summary": "Generates content for selected Member Codes -- made available for HangFire",
+        "operationId": "PersonalMessageReplaceCustomVariables",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageReplaceCustomVariableRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageReplaceCustomVariableResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/CreatePersonalMessageHydra": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "summary": "Inserts new record of Personal Message message or template",
+        "operationId": "CreatePersonalMessageHydra",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PMHydraCreationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PMHydraCreationResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/DeletePersonalMessage": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "operationId": "DeletePersonalMessage",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HydraRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/DeleteHydraResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/RetrievePersonalMessageById": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "operationId": "RetrievePersonalMessageById",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HydraRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PMHydraRetrievalResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/RetrievePersonalMessageList": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "operationId": "RetrievePersonalMessageList",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PMHydraListRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PMHydraRetrievalListResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/UpdatePersonalMessageHydra": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "operationId": "UpdatePersonalMessageHydra",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PMHydraUpdateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PMHydraUpdateResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/GetCustomVariableParametersByMessageID": {
+      "get": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "operationId": "GetCustomVariableParametersByMessageID",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "messageID",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "isAnnouncement",
+            "in": "query",
+            "required": true,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CustomVariableParameterModel"
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/MemberValidation": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "summary": "Validate member.",
+        "operationId": "MemberValidation",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "description": "The business unit.",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "predefindmember",
+            "in": "body",
+            "description": "Predefined members of an announcement.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PersonalMessagePredefinedMembers"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PredefinedMembersList"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/SkipHF": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "summary": "Inserts new record of Personal Message using given Template ID",
+        "operationId": "SkipHF",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageCreationRequest"
+            }
+          },
+          {
+            "name": "SkipHF",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageCreationResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydra/GetAllPersonalMessageByMemberCode": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydra"
+        ],
+        "operationId": "GetAllPersonalMessageByMemberCode",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "criteria",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PMHydraHistoryRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PMHydraHistoryResponse"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydraExternal/SendPersonalMessage": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydraExternal"
+        ],
+        "summary": "Directly send a message creation request with full complete HTML content",
+        "operationId": "SendPersonalMessage",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SendPersonalMessageCreationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/SendPersonalMessageCreationResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydraExternal/GetSendPersonalMessageStatus": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydraExternal"
+        ],
+        "summary": "Retrieve message job run status",
+        "operationId": "GetSendPersonalMessageStatus",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GetSendPersonalMessageStatusRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/GetSendPersonalMessageStatusResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageHydraExternal/RevivePersonalMessage": {
+      "post": {
+        "tags": [
+          "PersonalMessageHydraExternal"
+        ],
+        "summary": "Revive the Personal Message for reprocessing.",
+        "operationId": "RevivePersonalMessage",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "messageID",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageInbox/InboxMessages": {
+      "get": {
+        "tags": [
+          "PersonalMessageInbox"
+        ],
+        "summary": "Retrieves list of messages for a given member code. -- made available for BFF API",
+        "description": "*MessageTypeOptionID - for all brands use except Betway.<br />\r\n                *MessageTypeOptionIDList - only for Betway use, other brands please use MessageTypeOptionID.",
+        "operationId": "InboxMessages",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "culture",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "_request.memberCode",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "_request.messageTypeID",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.messageTypeOptionID",
+            "in": "query",
+            "description": "Gets or sets the message type option id.",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.pageSize",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.pageIndex",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.messageTypeOptionIDList",
+            "in": "query",
+            "description": "Gets or sets message type option id list.",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/InboxMessagesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageInbox/InboxMessageIndividualDetail": {
+      "get": {
+        "tags": [
+          "PersonalMessageInbox"
+        ],
+        "summary": "Retrieves the message detail -- made available for BFF API",
+        "operationId": "InboxMessageIndividualDetail",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request.memberCode",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "_request.messageID",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "_request.languageID",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/InboxMessagesIndividualDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageInbox/ActionOnInboxMessage": {
+      "patch": {
+        "tags": [
+          "PersonalMessageInbox"
+        ],
+        "summary": "Update the personal message activity – read, open -- made available for BFF API",
+        "operationId": "ActionOnInboxMessage",
+        "consumes": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml",
+          "application/x-www-form-urlencoded"
+        ],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "_request",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/InboxMessageUpdateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/InboxMessageUpdateResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageInbox/PersonalMessageTypeOptionList": {
+      "get": {
+        "tags": [
+          "PersonalMessageInbox"
+        ],
+        "summary": "Retrieves message type options -- made available for Frontmember and Hydra BackOffice",
+        "operationId": "PersonalMessageTypeOptionList",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "messageTypeID",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/PersonalMessageTypeOptionResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/PersonalMessageInbox/Statistics": {
+      "get": {
+        "tags": [
+          "PersonalMessageInbox"
+        ],
+        "summary": "Retrieves the member's statistics for Betway",
+        "operationId": "Statistics",
+        "consumes": [],
+        "produces": [
+          "application/json",
+          "text/json",
+          "text/html",
+          "text/plain",
+          "application/xml",
+          "text/xml"
+        ],
+        "parameters": [
+          {
+            "name": "businessUnit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "FUN88",
+              "TLC",
+              "RB88",
+              "SPIN8",
+              "LT118",
+              "BETWAY",
+              "GG",
+              "JBO"
+            ]
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "UnreadTransactionCounts",
+              "UnreadPersonalMessageAnnouncementCounts"
+            ]
+          },
+          {
+            "name": "_request.memberCode",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "_request.culture",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "_request.platform",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/MemberStatisticsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/Object"
+            }
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "definitions": {
+    "PersonalMessageTemplateRequest": {
+      "type": "object",
+      "properties": {
+        "TemplateID": {
+          "format": "int32",
+          "description": "Gets or sets the Template ID of the {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "integer"
+        },
+        "TemplateTypeID": {
+          "format": "int32",
+          "description": "Gets or sets the Template Type ID of the {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "integer"
+        },
+        "TemplateTypeOptionID": {
+          "format": "int32",
+          "description": "Gets or sets the Template Type Option ID of the {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "integer"
+        },
+        "UpdatedDateFrom": {
+          "format": "date-time",
+          "description": "Gets or sets the Updated Date Range From of  {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "string"
+        },
+        "UpdatedDateTo": {
+          "format": "date-time",
+          "description": "Gets or sets the Updated Date of  {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "string"
+        },
+        "PageSize": {
+          "format": "int32",
+          "description": "Gets or sets number of records per page. Default to All if no value is passed.  {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "integer"
+        },
+        "PageIndex": {
+          "format": "int32",
+          "description": "Gets or sets the current active page. Default to All if no value is passed.   {Micro.Rest.Api.PersonalMessage.Models.PersonalMessageTemplate}",
+          "type": "integer"
+        },
+        "Headline": {
+          "type": "string"
+        }
+      }
+    },
+    "Object": {
+      "type": "object",
+      "properties": {}
+    },
+    "PersonalMessageTemplateResponse": {
+      "type": "object",
+      "properties": {
+        "PersonalMessageTemplateList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageTemplate"
+          }
+        },
+        "GrandTotalRecordCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageTemplate": {
+      "type": "object",
+      "properties": {
+        "PersonalMessageTemplateLang": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageTemplateLang"
+          }
+        },
+        "TemplateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TemplateTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TemplateTypeName ": {
+          "type": "string"
+        },
+        "TemplateTypeOptionName": {
+          "type": "string"
+        },
+        "TemplateTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Headline": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageTemplateLang": {
+      "type": "object",
+      "properties": {
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageRequest": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TemplateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "UpdatedDateFrom": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDateTo": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "PageSize": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PageIndex": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MemberCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Headline": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageResponse": {
+      "type": "object",
+      "properties": {
+        "PersonalMessageList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageClass"
+          }
+        },
+        "GrandTotalRecordCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageClass": {
+      "type": "object",
+      "properties": {
+        "PersonalMessageLang": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageLang"
+          }
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Headline": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "MessageTypeName": {
+          "type": "string"
+        },
+        "MessageTypeOptionName": {
+          "type": "string"
+        },
+        "MessageStatusName": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsShow": {
+          "type": "boolean"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "SendTo": {
+          "type": "string"
+        },
+        "TotalOpenCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalReadCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PersonalMessageLang": {
+      "type": "object",
+      "properties": {
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageCreationRequest": {
+      "required": [
+        "TemplateID",
+        "MemberCode",
+        "IsSendToAll",
+        "SendOn"
+      ],
+      "type": "object",
+      "properties": {
+        "TemplateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MemberCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "IsSendToAll": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "CustomVariableInput": {
+          "$ref": "#/definitions/CustomVariableInput"
+        }
+      }
+    },
+    "CustomVariableInput": {
+      "type": "object",
+      "properties": {
+        "BonusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PromotionID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PersonalMessageCreationResponse": {
+      "type": "object",
+      "properties": {
+        "TransactionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Result": {
+          "type": "boolean"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageTransactionRequest": {
+      "required": [
+        "PageSize",
+        "PageIndex",
+        "MessageID",
+        "SkipCount"
+      ],
+      "type": "object",
+      "properties": {
+        "PageSize": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PageIndex": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MemberCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "SkipCount": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PersonalMessageTransactionResponse": {
+      "type": "object",
+      "properties": {
+        "PersonalMessageTransaction": {
+          "$ref": "#/definitions/PersonalMessageTransaction"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageTransaction": {
+      "type": "object",
+      "properties": {
+        "IndividualRecipientMessage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IndividualRecipientMessage"
+          }
+        },
+        "TotalRecords": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SendToOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "MessageTypeName": {
+          "type": "string"
+        },
+        "MessageTypeOptionName": {
+          "type": "string"
+        },
+        "MessageStatusName": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsShow": {
+          "type": "boolean"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "TotalOpenCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalReadCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "IndividualRecipientMessage": {
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "DeliveryStateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DeliveryStateName": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageRecordRequest": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PersonalMessageRecordResponse": {
+      "type": "object",
+      "properties": {
+        "PersonalMessage": {
+          "$ref": "#/definitions/PersonalMessageRecord"
+        },
+        "PersonaMessageLangList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageLang"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageRecord": {
+      "type": "object",
+      "properties": {
+        "DocTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PersonalMessageLangMessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PersonalMessageLangParentMessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PersonalMessageLangTitle": {
+          "type": "string"
+        },
+        "PersonalMessageLangContent": {
+          "type": "string"
+        },
+        "PersonalMessageLangLanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PersonalMessageLangAppTitle": {
+          "type": "string"
+        },
+        "PersonalMessageLangApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "PersonalMessageLangAppLinkURL": {
+          "type": "string"
+        },
+        "PersonalMessageLangAppContent": {
+          "type": "string"
+        },
+        "PersonalMessageLangCreateBy": {
+          "type": "string"
+        },
+        "PersonalMessageLangUpdatedBy": {
+          "type": "string"
+        },
+        "PersonalMessageLangCreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "PersonalMessageLangUpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "PreDefinedMembers": {
+          "type": "string"
+        },
+        "SendToOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SendOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireAfterDays": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SalesForceRefID": {
+          "type": "string"
+        },
+        "CreationChannelID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "UsedTemplateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Headline": {
+          "type": "string"
+        },
+        "PushNotification": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsShow": {
+          "type": "boolean"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "SendTo": {
+          "type": "string"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DeliveryStateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "CreateBy": {
+          "type": "string"
+        },
+        "UpdatedBy": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageReplaceCustomVariableRequest": {
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "TemplateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "BonusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PromotionID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PersonalMessageReplaceCustomVariableResponse": {
+      "type": "object",
+      "properties": {
+        "MemberContent": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageMemberContent"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageMemberContent": {
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageId": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PMHydraCreationRequest": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageItem": {
+          "$ref": "#/definitions/HydraMessageItem"
+        },
+        "MessageContentLang": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HydraMessageContentLang"
+          }
+        },
+        "memberCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "HydraMessageItem": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PushNotification": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsShow": {
+          "type": "boolean"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "SendOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireAfterDays": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SendToOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DocumentTypeId": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "CreateBy": {
+          "type": "string"
+        },
+        "UpdatedBy": {
+          "type": "string"
+        },
+        "Headline": {
+          "type": "string"
+        },
+        "CreationChannelID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "HydraMessageContentLang": {
+      "type": "object",
+      "properties": {
+        "MessageContentLangId": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "CreateBy": {
+          "type": "string"
+        },
+        "UpdatedBy": {
+          "type": "string"
+        }
+      }
+    },
+    "PMHydraCreationResponse": {
+      "type": "object",
+      "properties": {
+        "MessageId": {
+          "format": "int32",
+          "description": "Return message id",
+          "type": "integer"
+        },
+        "PMHydraMessageContentLang": {
+          "description": "Return List of MessageContentLang records",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PMHydraMessageContentLang"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PMHydraMessageContentLang": {
+      "type": "object",
+      "properties": {
+        "MessageContentLangId": {
+          "format": "int32",
+          "description": "Id of tblpersonalMessageLang table",
+          "type": "integer"
+        },
+        "LanguageId": {
+          "format": "int32",
+          "description": "Language id of tblpersonalMessageLang table",
+          "type": "integer"
+        }
+      }
+    },
+    "HydraRequest": {
+      "type": "object",
+      "properties": {
+        "MessageId": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "UserName": {
+          "type": "string"
+        }
+      }
+    },
+    "DeleteHydraResponse": {
+      "type": "object",
+      "properties": {
+        "IsSuccess": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PMHydraRetrievalResponse": {
+      "type": "object",
+      "properties": {
+        "MessageItem": {
+          "$ref": "#/definitions/HydraMessageItem"
+        },
+        "MessageContentLang": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HydraMessageContentLang"
+          }
+        },
+        "MemberCodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PMPredefinedMembersListById"
+          }
+        }
+      }
+    },
+    "PMPredefinedMembersListById": {
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "CurrencyCode": {
+          "type": "string"
+        },
+        "Validity": {
+          "type": "string"
+        }
+      }
+    },
+    "PMHydraListRequest": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DocumentTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DeliveryStateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "UpdatedDateFrom": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDateTo": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "CreationDateFrom": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "CreationDateTo": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "PageSize": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PageIndex": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MemberCode": {
+          "type": "string"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "CreationChannelID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "IsAscending": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PMHydraRetrievalListResponse": {
+      "type": "object",
+      "properties": {
+        "MessageItems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HydraMessageListItem"
+          }
+        },
+        "TotalRecords": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "HydraMessageListItem": {
+      "type": "object",
+      "properties": {
+        "No": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalOpenCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalReadCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalSentRecords": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "EN_US": {
+          "type": "string"
+        },
+        "ZH_CN": {
+          "type": "string"
+        },
+        "VI_VN": {
+          "type": "string"
+        },
+        "TH_TH": {
+          "type": "string"
+        },
+        "ID_ID": {
+          "type": "string"
+        },
+        "SendTo": {
+          "type": "string"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PushNotification": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "MessageTypeName": {
+          "type": "string"
+        },
+        "MessageTypeOptionName": {
+          "type": "string"
+        },
+        "MessageStatusName": {
+          "type": "string"
+        },
+        "DeliveryStateName": {
+          "type": "string"
+        },
+        "DocumentTypeName": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsShow": {
+          "type": "boolean"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "SendOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireAfterDays": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SendToOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DeliveryStateID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DocumentTypeId": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "CreateBy": {
+          "type": "string"
+        },
+        "UpdatedBy": {
+          "type": "string"
+        },
+        "Headline": {
+          "type": "string"
+        },
+        "CreationChannelName": {
+          "type": "string"
+        },
+        "CreationChannelID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "PMHydraUpdateRequest": {
+      "type": "object",
+      "properties": {
+        "MessageItem": {
+          "$ref": "#/definitions/HydraMessageUpdateItem"
+        },
+        "MessageContentLang": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HydraMessageUpdateContentLang"
+          }
+        },
+        "memberCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "EditMessageJobFlag": {
+          "type": "boolean"
+        },
+        "EditExpiryMessageJobFlag": {
+          "type": "boolean"
+        }
+      }
+    },
+    "HydraMessageUpdateItem": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PushNotification": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsShow": {
+          "type": "boolean"
+        },
+        "IsDeleted": {
+          "type": "boolean"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "SendOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireOnOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ExpireAfterDays": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SendToOption": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "DocumentTypeId": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "UpdatedBy": {
+          "type": "string"
+        },
+        "Headline": {
+          "type": "string"
+        },
+        "CreationChannelName": {
+          "type": "string"
+        },
+        "CreationChannelID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "HydraMessageUpdateContentLang": {
+      "type": "object",
+      "properties": {
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        }
+      }
+    },
+    "PMHydraUpdateResponse": {
+      "type": "object",
+      "properties": {
+        "Result": {
+          "description": "Return true when successful",
+          "type": "boolean"
+        },
+        "PMHydraMessageContentLang": {
+          "description": "Return List of MessageContentLang records",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PMHydraMessageContentLang"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "CustomVariableParameterModel": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "CustomVariableParameterID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "CustomVariableParameterName": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessagePredefinedMembers": {
+      "type": "object",
+      "properties": {
+        "predefindMember": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PredefinedMembersList": {
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "CurrencyCode": {
+          "type": "string"
+        },
+        "Validity": {
+          "type": "string"
+        }
+      }
+    },
+    "PMHydraHistoryRequest": {
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "Language": {
+          "type": "string"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Type": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "UpdatedFrom": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedTo": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "PMHydraHistoryResponse": {
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "MessageTypeOptionID": {
+          "type": "string"
+        },
+        "ModifiedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ModifiedBy": {
+          "type": "string"
+        }
+      }
+    },
+    "SendPersonalMessageCreationRequest": {
+      "required": [
+        "TimeStamp"
+      ],
+      "type": "object",
+      "properties": {
+        "TimeStamp": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "SendPersonalMessages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SendPersonalMessage"
+          }
+        }
+      }
+    },
+    "SendPersonalMessage": {
+      "required": [
+        "ApplicableSite",
+        "PushNotification",
+        "MessageTypeID",
+        "MessageTypeOptionID",
+        "SendDate",
+        "ExpireDate",
+        "SendTo"
+      ],
+      "type": "object",
+      "properties": {
+        "SalesforceRefID": {
+          "type": "string"
+        },
+        "ThirdPartyApi": {
+          "type": "string"
+        },
+        "ApplicableSite": {
+          "type": "string"
+        },
+        "PushNotification": {
+          "type": "string"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "SendDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "CustomVariableInput": {
+          "$ref": "#/definitions/CustomVariableInput"
+        },
+        "SendTo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "MessageContent": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MessageContent"
+          }
+        }
+      }
+    },
+    "MessageContent": {
+      "required": [
+        "LanguageID",
+        "ApplyAppDeepLink"
+      ],
+      "type": "object",
+      "properties": {
+        "LanguageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "ApplyAppDeepLink": {
+          "type": "boolean"
+        },
+        "AppDeepLinkURL": {
+          "type": "string"
+        }
+      }
+    },
+    "SendPersonalMessageCreationResponse": {
+      "type": "object",
+      "properties": {
+        "TimeStamp": {
+          "type": "string"
+        },
+        "SendPersonalMessagesRes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SendPersonalMessagesRes"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "SendPersonalMessagesRes": {
+      "type": "object",
+      "properties": {
+        "SalesforceRefID": {
+          "type": "string"
+        },
+        "PersonalMessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PersonalMessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Result": {
+          "type": "boolean"
+        },
+        "LanguageId": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "GetSendPersonalMessageStatusRequest": {
+      "required": [
+        "TimeStamp"
+      ],
+      "type": "object",
+      "properties": {
+        "TimeStamp": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "PersonalMessagesReq": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageReq"
+          }
+        }
+      }
+    },
+    "PersonalMessageReq": {
+      "type": "object",
+      "properties": {
+        "SalesforceRefID": {
+          "type": "string"
+        },
+        "PersonalMessageID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "GetSendPersonalMessageStatusResponse": {
+      "type": "object",
+      "properties": {
+        "TimeStamp": {
+          "type": "string"
+        },
+        "PersonalMessageStatus": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageStatus"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageStatus": {
+      "type": "object",
+      "properties": {
+        "SalesforceRefID": {
+          "type": "string"
+        },
+        "PersonalMessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PersonalMessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "InboxMessagesRequest": {
+      "required": [
+        "MemberCode",
+        "MessageTypeID",
+        "MessageTypeOptionID",
+        "PageSize",
+        "PageIndex"
+      ],
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "description": "Gets or sets the message type option id.",
+          "type": "integer"
+        },
+        "PageSize": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "PageIndex": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionIDList": {
+          "description": "Gets or sets message type option id list.",
+          "type": "array",
+          "items": {
+            "format": "int32",
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "InboxMessagesResponse": {
+      "type": "object",
+      "properties": {
+        "InboxMessagesListItem": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/InboxMessagesListItem"
+          }
+        },
+        "TotalUnreadCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalGrandRecordCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalUnreadCountClassification": {
+          "$ref": "#/definitions/TotalUnreadCountClassificationPersonalMessage"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "InboxMessagesListItem": {
+      "type": "object",
+      "properties": {
+        "MemberNotificationID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "ApplyAppLinkURL": {
+          "type": "boolean"
+        },
+        "AppLinkURL": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeName": {
+          "type": "string"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionName": {
+          "type": "string"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusName": {
+          "type": "string"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsOpen": {
+          "type": "boolean"
+        },
+        "IsRead": {
+          "type": "boolean"
+        },
+        "MemberNotificationCategoryID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Action": {
+          "$ref": "#/definitions/ActionPersonalMessage"
+        },
+        "LanguageId": {
+          "format": "int32",
+          "description": "Language id of tblpersonalMessageLang table",
+          "type": "integer"
+        },
+        "MessageContentLangId": {
+          "format": "int32",
+          "description": "Id of tblpersonalMessageLang table",
+          "type": "integer"
+        }
+      }
+    },
+    "TotalUnreadCountClassificationPersonalMessage": {
+      "type": "object",
+      "properties": {
+        "TotalUnreadPersonalMessage": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalUnreadDepositWithdrawalCount": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "TotalUnreadBonusCount": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "ActionPersonalMessage": {
+      "type": "object",
+      "properties": {
+        "Id": {
+          "format": "int32",
+          "description": "Gets or sets ID.",
+          "type": "integer"
+        },
+        "Url": {
+          "description": "Gets or sets URL.",
+          "type": "string"
+        },
+        "RequireLogin": {
+          "description": "Gets or sets RequireLogin.",
+          "type": "boolean"
+        },
+        "Label": {
+          "description": "Gets or sets Label.",
+          "type": "string"
+        }
+      }
+    },
+    "InboxMessagesIndividualDetailRequest": {
+      "required": [
+        "MemberCode",
+        "MessageID",
+        "LanguageID"
+      ],
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "LanguageID": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "InboxMessagesIndividualDetailResponse": {
+      "type": "object",
+      "properties": {
+        "PersonalMessage": {
+          "$ref": "#/definitions/InboxMessagesDetail"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "InboxMessagesDetail": {
+      "type": "object",
+      "properties": {
+        "MemberNotificationID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "LanguageCode": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "Content": {
+          "type": "string"
+        },
+        "AppTitle": {
+          "type": "string"
+        },
+        "AppContent": {
+          "type": "string"
+        },
+        "MessageTypeID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeName": {
+          "type": "string"
+        },
+        "MessageTypeOptionID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageTypeOptionName": {
+          "type": "string"
+        },
+        "MessageStatusID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MessageStatusName": {
+          "type": "string"
+        },
+        "SendOn": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "ExpireDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "CreationDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "UpdatedDate": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "IsOpen": {
+          "type": "boolean"
+        },
+        "IsRead": {
+          "type": "boolean"
+        },
+        "MemberNotificationCategoryID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Action": {
+          "$ref": "#/definitions/ActionPersonalMessage"
+        },
+        "LanguageId": {
+          "format": "int32",
+          "description": "Language id of tblpersonalMessageLang table",
+          "type": "integer"
+        },
+        "MessageContentLangId": {
+          "format": "int32",
+          "description": "Id of tblpersonalMessageLang table",
+          "type": "integer"
+        }
+      }
+    },
+    "InboxMessageUpdateRequest": {
+      "required": [
+        "MemberCode",
+        "ActionBy",
+        "Timestamp"
+      ],
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "PersonalMessageUpdateItem": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageUpdateItem"
+          }
+        },
+        "ActionBy": {
+          "type": "string"
+        },
+        "Timestamp": {
+          "format": "date-time",
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageUpdateItem": {
+      "required": [
+        "MessageID",
+        "MemberNotificationID"
+      ],
+      "type": "object",
+      "properties": {
+        "MessageID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "MemberNotificationID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "IsRead": {
+          "type": "boolean"
+        },
+        "IsOpen": {
+          "type": "boolean"
+        }
+      }
+    },
+    "InboxMessageUpdateResponse": {
+      "type": "object",
+      "properties": {
+        "Result": {
+          "type": "boolean"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageTypeOptionResponse": {
+      "type": "object",
+      "properties": {
+        "PersonalMessageTypeOptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonalMessageTypeOption"
+          }
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "PersonalMessageTypeOption": {
+      "type": "object",
+      "properties": {
+        "ID": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "IsActive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "MemberStatisticsRequest": {
+      "required": [
+        "MemberCode",
+        "Culture",
+        "Platform"
+      ],
+      "type": "object",
+      "properties": {
+        "MemberCode": {
+          "type": "string"
+        },
+        "Culture": {
+          "type": "string"
+        },
+        "Platform": {
+          "type": "string"
+        }
+      }
+    },
+    "MemberStatisticsResponse": {
+      "type": "object",
+      "properties": {
+        "IsSuccess": {
+          "type": "boolean"
+        },
+        "Statistics": {
+          "$ref": "#/definitions/Object"
+        },
+        "ErrorMessage": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

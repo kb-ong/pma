@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<project name="Package" default="pack">
+  <description>NAnt Package Script (Use in Team City)</description>
+  <property name="project.name" value="Package"/>
+  <property name="project.srcpath" value="Package"/>
+  <property name="env" value="Dev"/>
+  <!-- Dev | Stag | Prod -->
+
+  <!-- Predefined Properties -->
+  <property name="build.dir" value="../../build" readonly="true"/>
+  <property name="target.dir" value="../../output" readonly="true"/>
+
+  <!-- Deployment Path -->
+  <property name="deployment.path" value="\\192.168.54.190\Websites"/>
+  <property name="deployment.cleanup" value="false"/>
+
+  <!-- Project Source Path -->
+  <property name="src.dir" value="../../src/${project.srcpath}/" readonly="true"/>
+
+  <!-- Timestamps -->
+  <target name="timestamp" description="Get Timestamp for File Name">
+    <tstamp>
+      <formatter property="project.archive" pattern="yyyyMMddHHmmss'_${project.name}_${env}_Full-Package.zip'" />
+    </tstamp>
+  </target>
+
+  <!-- Clean & Copy Files -->
+  <target name="clean-copy-files">
+    <!-- Copy resource files for deployment -->
+    <copy todir="${build.dir}" overwrite="true">
+      <fileset basedir="${src.dir}" defaultexcludes="true" casesensitive="false">
+        <patternset refid="copy.files.pattern" />
+      </fileset>
+    </copy>
+    <!-- delete obj folder and not necessary files -->
+    <delete>
+      <fileset basedir="${build.dir}">
+        <patternset refid="del.files.pattern" />
+      </fileset>
+    </delete>
+  </target>
+
+  <!-- Deploy to Development Server -->
+  <target name="deploy" description="Deploy to Deployment Path" depends="pack">
+    <foreach item="String" in="${deployment.path}" delim=";" property="deployPath">
+      <if test="${deployPath != ''}">
+        <trycatch>
+          <try>
+            <if test="${deployment.cleanup == 'true'}">
+              <delete dir="${deployPath}/${project.name}" failonerror="true" />
+            </if>
+            <copy todir="${deployPath}/${project.name}" failonerror="true">
+              <fileset basedir="${build.dir}" defaultexcludes="true" casesensitive="false">
+                <patternset refid="full.package.pattern" />
+              </fileset>
+            </copy>
+          </try>
+          <catch>
+            <echo message="Failed on Deployment to ${deployPath}!"/>
+          </catch>
+        </trycatch>
+      </if>
+    </foreach>
+  </target>
+
+  <!-- Package for Full Deployment -->
+  <target name="pack" description="Package for Full Deployment" depends="timestamp, clean-copy-files">
+    <zip zipfile="${target.dir}/${project.archive}">
+      <fileset basedir="${build.dir}" defaultexcludes="true" casesensitive="false">
+        <patternset refid="full.package.pattern" />
+      </fileset>
+    </zip>
+  </target>
+
+  <!-- Package for Full Deployment -->
+  <target name="packAll" description="Package for Full Deployment" depends="timestamp, clean-copy-files-packAll">
+    <zip zipfile="${target.dir}/${project.archive}">
+      <fileset basedir="${build.dir}" defaultexcludes="true" casesensitive="false">
+        <patternset refid="full.package.pattern" />
+      </fileset>
+    </zip>
+  </target>
+
+  <!-- Clean & Copy Files -->
+  <target name="clean-copy-files-packAll">
+    <!-- Copy resource files for deployment -->
+    <copy todir="${build.dir}" overwrite="true">
+      <fileset basedir="${src.dir}" defaultexcludes="true" casesensitive="false">
+      </fileset>
+    </copy>
+    <!-- delete obj folder and not necessary files -->
+    <delete>
+      <fileset basedir="${build.dir}">
+        <patternset refid="del.files.pattern" />
+      </fileset>
+    </delete>
+  </target>
+
+  <!-- Pattern Sets -->
+  <!-- Delete Files Pattern -->
+  <patternset id="del.files.pattern">
+	  <include name="obj/" />
+	  <include name="bin/*.pdb" />
+	  <include name="bin/**/*.cs" />
+	  <include name="bin/**/*.resx" />
+	  <include name="web.*.config" />
+  </patternset>
+  <!-- Copy Files Pattern -->
+  <patternset id="copy.files.pattern">
+    <include name="**/*.resx" />
+    <!-- add content folder -->
+    <include name="Assets/**/*.*" />
+    <include name="Import/**/*.*" />
+    <include name="bin/Nettium.Integration.**.dll" />
+    <include name="bin/*.dll" />
+    <include name="bin/*.xml" />
+    <include name="bin/*Config.config" />
+    <include name="*.config" />
+    <include name="Global.asax" />
+    <include name="CustomError/*" />
+    <include name="bin/RabbitMQConns.config" />
+    <!-- add back cs file -->
+    <!-- <include name="**/*.cs" /> -->
+  </patternset>
+  <!-- Full Package Pattern -->
+  <patternset id="full.package.pattern">
+    <!-- Include all by default -->
+    <include name="**/*" />
+  </patternset>
+</project>

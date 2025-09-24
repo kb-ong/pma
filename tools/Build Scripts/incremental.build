@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<project name="Incremental" default="pack">
+  <description>NAnt Incremental Script (Use in Team City)</description>
+  <property name="project.name" value="Incremental"/>
+  <!-- You only need to change this value to match with your environment -->
+  <property name="target.dir" value="../../output"/>
+  <!-- Use for Creating Incremental Package -->
+  <property name="compare.dir" value="../../compare"/>
+
+  <!-- Project Environment Configuration -->
+  <property name="env" value="Dev"/>
+  <!-- Dev | Staging | Live -->
+
+  <!-- Tools -->
+  <property name="finddupe.exe" value="../NAnt Tools/finddupe.exe"/>
+
+  <!-- PowerShell Script Cleanup -->
+  <property name="package.contentonly" value="false"/>
+  <property name="package.withrollback" value="true"/>
+  <property name="cleanup.identical" value="false"/>
+  <property name="deploy.script.name" value="Deploy.ps1" readonly="true"/>
+
+  <!-- Timestamps -->
+  <target name="timestamp" description="Get Timestamp for File Name">
+    <tstamp>
+      <!-- Package Name -->
+      <formatter property="package.incremental" pattern="yyyyMMddHHmmss'_${project.name}_${env}_Incremental-Package.zip'" />
+      <formatter property="package.rollback" pattern="yyyyMMddHHmmss'_${project.name}_${env}_Rollback-Package.zip'" />
+
+      <!-- Batch File Cleanup -->
+      <formatter property="cleanup.file.name" pattern="yyyyMMddHHmmss'_${project.name}_Cleanup.cmd'" />
+      <formatter property="rollback.file.name" pattern="yyyyMMddHHmmss'_${project.name}_Rollback.cmd'" />
+    </tstamp>
+  </target>
+  <!-- Pack Project -->
+  <target name="create-incremental-package">
+    <!--
+       This target is use for Team City only to compare two artifacts.
+    -->
+    <property name="eliminated.path" value="${path::get-full-path(compare.dir)}\pinned\"/>
+    <property name="remove.empty.dir" value="FOR /f &quot;delims=&quot; %%d IN ('DIR /s /b /ad ^| SORT /r') DO RD &quot;%%d&quot; 2&gt; NUL"/>
+    <property name="batch.file.cleanup" value="${target.dir}/${cleanup.file.name}"/>
+    <property name="script.file.cleanup" value="${compare.dir}/latest/${deploy.script.name}"/>
+    <property name="batch.file.rollback" value="${target.dir}/${rollback.file.name}"/>
+    <property name="script.file.rollback" value="${compare.dir}/rollback/${deploy.script.name}"/>
+    <!-- Create Batch File Cleanup -->
+    <foreach item="File" property="compare.file.pinned">
+      <in>
+        <items>
+          <include name="${compare.dir}/pinned/**/*"/>
+        </items>
+      </in>
+      <do>
+        <property name="compare.file.latest" value="${string::replace(compare.file.pinned, '\pinned\', '\latest\')}"/>
+        <property name="compare.file.rollback" value="${string::replace(compare.file.pinned, '\pinned\', '\rollback\')}"/>
+        <if test="${not file::exists(compare.file.latest)}">
+          <echo message="Saving &quot;${compare.file.pinned}&quot; information to batch file for cleanup"/>
+          <if test="${package.withrollback == 'true'}">
+            <copy file="${compare.file.pinned}" tofile="${compare.file.rollback}" />
+          </if>
+          <echo file="${batch.file.cleanup}" append="true">DEL &quot;${string::replace(compare.file.pinned, eliminated.path, '')}&quot;&#xa;</echo>
+
+          <echo file="${script.file.cleanup}" append="true">If (Test-Path ((Get-Location).Path + &quot;${string::replace(compare.file.pinned, eliminated.path, '\')}&quot;)){ remove-item ((Get-Location).Path + &quot;${string::replace(compare.file.pinned, eliminated.path, '\')}&quot;) -force } &#xa;</echo>
+        </if>
+      </do>
+    </foreach>
+    <if test="${file::exists(batch.file.cleanup)}">
+      <echo message="Inserting remove empty directories command"/>
+      <echo file="${batch.file.cleanup}" append="true">${remove.empty.dir}&#xa;</echo>
+      <echo file="${batch.file.cleanup}" append="true">@ECHO OFF&#xa;</echo>
+
+
+
+
+
+      <echo file="${batch.file.cleanup}" append="true">PAUSE&#xa;</echo>
+    </if>
+    <!-- Removing identical files compare to previous package -->
+    <choose>
+      <when test="${cleanup.identical == 'true'}">
+        <foreach item="File" property="compare.file.latest">
+          <in>
+
+            <items>
+              <include name="${compare.dir}/latest/**/*"/>
+            </items>
+          </in>
+          <do>
+
+
+            <property name="compare.file.pinned" value="${string::replace(compare.file.latest, '\latest\', '\pinned\')}"/>
+            <property name="compare.file.rollback" value="${string::replace(compare.file.latest, '\latest\', '\rollback\')}"/>
+            <choose>
+              <when test="${file::exists(compare.file.pinned)}">
+                <echo message="Comparing &quot;${compare.file.latest}&quot; to &quot;${compare.file.pinned}&quot;"/>
+            
+                <!--get the file version-->
+                <property name="compare.file.latest.assembly" value="${version::to-string(fileversioninfo::get-product-version(fileversioninfo::get-version-info(compare.file.latest)))}" />
+
+                <property name="compare.file.pinned.assembly" value="${version::to-string(fileversioninfo::get-product-version(fileversioninfo::get-version-info(compare.file.pinned)))}" />
+
+                <echo message="${compare.file.latest} - ${compare.file.pinned.assembly} vs ${compare.file.latest} - ${compare.file.latest.assembly}"></echo>
+                
+                
+                                
+                <!--compare and delete only for dll -->
+                <if test="${compare.file.latest.assembly==compare.file.pinned.assembly}">
+                  <if test="${path::get-extension(compare.file.latest)=='.dll'}">
+                    <delete file="${compare.file.latest}" />
+                  </if>
+                </if>
+
+                <exec program="${finddupe.exe}"
+                  workingdir="${compare.dir}"
+                  failonerror="true"
+                  commandline="-sigs -rdonly -p -z -del -ref &quot;${compare.file.pinned}&quot; &quot;${compare.file.latest}&quot;"/>
+
+                <if test="${package.withrollback == 'true'}">
+                  <if test="${file::exists(compare.file.latest)}">
+                    <echo message="Copying &quot;${compare.file.pinned}&quot; to &quot;${compare.file.rollback}&quot; for rollback"/>
+                    <copy file="${compare.file.pinned}" tofile="${compare.file.rollback}" />
+                  </if>
+                </if>
+              </when>
+              <when test="${package.withrollback == 'true'}">
+                <echo message="Saving &quot;${compare.file.pinned}&quot; information to batch file for rollback"/>
+                <echo file="${batch.file.rollback}" append="true">DEL &quot;${string::replace(compare.file.pinned, eliminated.path, '')}&quot;&#xa;</echo>
+                <echo file="${script.file.rollback}" append="true">If (Test-Path ((Get-Location).Path + &quot;${string::replace(compare.file.pinned, eliminated.path, '\')}&quot;)){ remove-item ((Get-Location).Path + &quot;${string::replace(compare.file.pinned, eliminated.path, '\')}&quot;) -force } &#xa;</echo>
+              </when>
+            </choose>
+          </do>
+        </foreach>
+        <if test="${file::exists(batch.file.rollback)}">
+          <echo message="Inserting remove empty directories command"/>
+          <echo file="${batch.file.rollback}" append="true">${remove.empty.dir}&#xa;</echo>
+          <echo file="${batch.file.rollback}" append="true">@ECHO OFF&#xa;</echo>
+          <echo file="${batch.file.rollback}" append="true">PAUSE&#xa;</echo>
+        </if>
+      </when>
+      <!--
+	    <when test="${package.withrollback == 'true'}">
+        <copy todir="${compare.dir}/rollback">
+          <fileset basedir="${compare.dir}/latest" defaultexcludes="true" casesensitive="false">
+             <include name="**/*" />
+          </fileset>
+        </copy>
+			</when>
+      -->
+    </choose>
+    <attrib readonly="false">
+      <fileset>
+        <include name="${compare.dir}/latest/**/*"/>
+        <include name="${compare.dir}/rollback/**/*"/>
+      </fileset>
+    </attrib>
+
+
+
+
+  </target>
+  <target name="pack" description="Pack Incremental Package for Deployment" depends="timestamp, create-incremental-package">
+    <!-- Zip What is Left -->
+    <zip zipfile="${target.dir}/${package.incremental}" includeemptydirs="false">
+      <fileset basedir="${compare.dir}/latest" defaultexcludes="true" casesensitive="false">
+        <patternset refid="full.package.pattern" />
+      </fileset>
+    </zip>
+    <zip zipfile="${target.dir}/${package.rollback}" includeemptydirs="false">
+      <fileset basedir="${compare.dir}/rollback" defaultexcludes="true" casesensitive="false">
+        <patternset refid="rollback.package.pattern" />
+      </fileset>
+    </zip>
+    <if test="${package.contentonly == 'true'}">
+      <delete>
+        <fileset basedir="${compare.dir}/latest">
+          <patternset refid="del.files.pattern" />
+        </fileset>
+      </delete>
+    </if>
+  </target>
+
+
+  <!-- Pattern Sets -->
+  <!-- Full Package Pattern -->
+  <patternset id="full.package.pattern">
+    <!-- Include all by default -->
+    <include name="**/*" />
+    <include name="**/${deploy.script.name}" />
+  </patternset>
+  <!-- Full Package Pattern -->
+  <patternset id="rollback.package.pattern">
+    <!-- Include all by default -->
+    <include name="**/*" />
+    <include name="**/${deploy.script.name}" />
+  </patternset>
+  <!-- Delete Files Pattern -->
+  <patternset id="del.files.pattern">
+    <include name="bin/" />
+    <include name="**/*.dll" />
+    <include name="**/*.config" />
+    <include name="**/*.asax" />
+    <include name="**/*.resx" />
+  </patternset>
+</project>

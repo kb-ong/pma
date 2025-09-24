@@ -1,0 +1,14 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/Micro.Rest.Api.PersonalMessage/config
+/.vs/Micro.Rest.Api.PersonalMessage/v16/Server/sqlite3
+/src/Micro.Rest.Api.PersonalMessage/bin
+/.vs/Micro.Rest.Api.PersonalMessage/v16
+/src/Micro.Rest.Api.PersonalMessage/obj/Debug
+/packages
+/.vs
+*.bak
+/src/Micro.Rest.Api.PersonalMessage/.vs/Micro.Rest.Api.PersonalMessage.csproj.dtbcache.json
+/.gitignore

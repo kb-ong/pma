@@ -1,0 +1,280 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Micro.Service.Core</name>
+    </assembly>
+    <members>
+        <member name="T:Micro.Service.Core.Base.HelperBase">
+            <summary>
+            This act as the base class for all REST API helpers.
+            It provide common functionalities that can be used by 
+            all sub classes
+            </summary>
+        </member>
+        <member name="M:Micro.Service.Core.Base.HelperBase.HandleFailedResponse``1(``0)">
+            <summary>
+            Function to handle failed response from service layer
+            </summary>
+            <typeparam name="T">Response type</typeparam>
+            <param name="response">Response object</param>
+        </member>
+        <member name="T:Micro.Service.Core.Base.RequestBase">
+            <summary>
+            Request base class
+            </summary>
+        </member>
+        <member name="P:Micro.Service.Core.Base.RequestBase.RequestedBy">
+            <summary>
+            Gets or sets Service's function request by, the identity id who send a service request
+            </summary>
+            <value>
+            Request by
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.RequestBase.RequestedDate">
+            <summary>
+            Gets or sets Service's function request date, the date when the service is requested
+            </summary>
+            <value>
+            Request date
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.RequestBase.LanguageCode">
+            <summary>
+            Gets or sets Language Code
+            </summary>
+            <value>
+            Language Code
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.RequestBase.CountryCode">
+            <summary>
+            Gets or sets the country code
+            </summary>
+            <value>
+            Country Code
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.RequestBase.CurrencyCode">
+            <summary>
+            Gets or sets the currency code
+            </summary>
+            <value>
+            Currency Code
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.RequestBase.PagingInfo">
+            <summary>
+            Gets or sets Paging Info
+            </summary>
+            <value>
+            Paging Info
+            </value>
+        </member>
+        <member name="T:Micro.Service.Core.Base.ResponseBase">
+            <summary>
+            Response base class
+            </summary>
+        </member>
+        <member name="P:Micro.Service.Core.Base.ResponseBase.ResponseStatus">
+            <summary>
+            Gets or sets the response status. Successful = 1, Failed = 0
+            </summary>
+            <value>
+            Response Status
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.ResponseBase.ResponseMessages">
+            <summary>
+            Gets or sets the response messages
+            </summary>
+            <value>
+            Response Messages
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Base.ResponseBase.PagingInfo">
+            <summary>
+            Gets or sets the paging info
+            </summary>
+            <value>
+            Paging Info
+            </value>
+        </member>
+        <member name="T:Micro.Service.Core.Base.ServiceBase">
+            <summary>
+            Service base clasee
+            </summary>
+        </member>
+        <member name="M:Micro.Service.Core.Base.ServiceBase.UnhandledException``1(System.Exception)">
+            <summary>
+            Handle the unhandled exception
+            </summary>
+            <typeparam name="T">The Response object</typeparam>
+            <param name="ex">The exception</param>
+            <returns>The response object</returns>
+        </member>
+        <member name="T:Micro.Service.Core.Currency">
+            <summary>
+            Copy From Target Group Follow BI/OLAP Standard
+            </summary>
+        </member>
+        <member name="M:Micro.Service.Core.Extensions.DateTimeExtension.AbsoluteStart(System.DateTime)">
+            <summary>
+            Gets the 12:00:00 instance of a DateTime
+            </summary>
+        </member>
+        <member name="M:Micro.Service.Core.Extensions.DateTimeExtension.AbsoluteEnd(System.DateTime)">
+            <summary>
+            Gets the 11:59:59 instance of a DateTime
+            </summary>
+        </member>
+        <member name="M:Micro.Service.Core.Extensions.DateTimeExtension.StartOfWeek(System.DateTime,System.DayOfWeek)">
+            <summary>
+            get start day of the week of the given datedate
+            </summary>
+        </member>
+        <member name="M:Micro.Service.Core.Extensions.StringExtension.Right(System.String,System.Int32)">
+            <summary>
+            Get substring of specified number of characters on the right.
+            </summary>
+        </member>
+        <member name="P:Micro.Service.Core.Message.MessageDescription">
+            <summary>
+            Gets or sets the message description.
+            </summary>
+            <value>
+            The message description.
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Message.MessageType">
+            <summary>
+            Gets or sets the type of the message.
+            </summary>
+            <value>
+            The type of the message.
+            </value>
+        </member>
+        <member name="F:Micro.Service.Core.Page._currentPage">
+            <summary>
+            The _current page
+            </summary>
+        </member>
+        <member name="F:Micro.Service.Core.Page._itemPerPage">
+            <summary>
+            The _items per page
+            </summary>
+        </member>
+        <member name="P:Micro.Service.Core.Page.CurrentPage">
+            <summary>
+            Gets or sets Current Page, default to page 1
+            </summary>
+            <value>
+            The current page.
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Page.TotalPages">
+            <summary>
+            Gets or sets Total Pages
+            </summary>
+            <value>
+            The total pages.
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Page.TotalItems">
+            <summary>
+            Gets or sets total record count
+            </summary>
+            <value>
+            The total items.
+            </value>
+        </member>
+        <member name="P:Micro.Service.Core.Page.ItemsPerPage">
+            <summary>
+            Gets or sets Item per page, default is 10 (According to AppSettings]
+            </summary>
+            <value>
+            The items per page.
+            </value>
+        </member>
+        <member name="M:Micro.Service.Core.RedisCacheService.#ctor(System.String)">
+            <summary>
+            connect to Redis
+            </summary>
+            <param name="redicConnection">ALL, FUN88, TLC, RB88, Spin8, BETWAY</param>
+        </member>
+        <member name="T:Micro.Service.Core.RedisConns">
+            <remarks/>
+        </member>
+        <member name="P:Micro.Service.Core.RedisConns.RedisConn">
+            <remarks/>
+        </member>
+        <member name="T:Micro.Service.Core.RedisConnsRedisConn">
+            <remarks/>
+        </member>
+        <member name="P:Micro.Service.Core.RedisConnsRedisConn.host">
+            <remarks/>
+        </member>
+        <member name="P:Micro.Service.Core.RedisConnsRedisConn.id">
+            <remarks/>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.ConvertionHelper.BUCodeConvertion(System.String)">
+            <summary>
+            Business code convertion
+            </summary>
+            <param name="buCode">TLC88</param>
+            <returns>TLC</returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.DBConnection.AffiliateDBConnString(System.String)">
+            <summary>
+            This method can access both the Affiliate POC DB based on the parameter passed in
+            </summary>
+            <param name="BuCode">The code of business unit.</param>
+            <returns></returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.NetworkDriveFileHelper.SaveAsText(System.String)">
+            <summary>
+            Save file with random generated file name
+            </summary>
+            <param name="fileContent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.NetworkDriveFileHelper.SaveAsText(System.String,System.String)">
+            <summary>
+            Save file with file name and content, may result in file overwrite
+            </summary>
+            <param name="fileName">file name</param>
+            <param name="fileContent">file content in string format</param>
+            <returns></returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.NetworkDriveFileHelper.OpenTxt(System.String)">
+            <summary>
+            Open file with fileName Example "12301234986", without extension
+            </summary>
+            <param name="fileName">file name</param>
+            <returns>file content in string</returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.NetworkDriveFileHelper.SaveAs(System.String,System.IO.Stream,System.Boolean)">
+            <summary>
+            Save file with fileName Example "12301234986.docx, E112b.pdf", with extension
+            </summary>
+            <param name="fileNameWithExtension">file name</param>
+            <param name="fileStream">file stream</param>
+            <param name="isDateTimeNeeded">is date time needed</param>
+            <returns>new file name in string</returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.NetworkDriveFileHelper.DeleteFile(System.String)">
+            <summary>
+            Delete file with fileName Example "12301234986.docx, E112b.pdf", with extension
+            </summary>
+            <param name="fileNameWithExtension">file name</param>
+            <returns>true: success; false: file not found</returns>
+        </member>
+        <member name="M:Micro.Service.Core.Utilities.NetworkDriveFileHelper.GetFileDirectoryPath(System.String)">
+            <summary>
+            Get file path with fileName Example "12301234986.docx, E112b.pdf", with extension
+            </summary>
+            <param name="fileNameWithExtension">file name</param>
+            <returns>file complete directory path</returns>
+        </member>
+    </members>
+</doc>
